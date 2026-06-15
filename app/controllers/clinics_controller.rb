@@ -15,6 +15,8 @@ class ClinicsController < ApplicationController
   def new
     set_user
     @clinic = Clinic.new
+    @fields = ["emergency care", "surgery", "dentistry", "dermatology", "oncology", "internal medicine", "ophthalmology"]
+    @languages = ["English", "日本語", "Português"]
   end
 
   def edit
@@ -23,14 +25,14 @@ class ClinicsController < ApplicationController
 
   def create
     if current_user.clinic.present?
-      redirect_to chats_path, alert: "You already have a clinic"
+      redirect_to user_chats_path, alert: "You already have a clinic"
       return
     end
 
     @clinic = current_user.build_clinic(clinic_params)
 
       if @clinic.save
-        redirect_to chats_path, notice: "Clinic was registered successfully"
+        redirect_to user_chats_path, notice: "Clinic was registered successfully"
       else
         render :new, status: :unprocessable_entity
       end
@@ -54,7 +56,7 @@ class ClinicsController < ApplicationController
   private
 
   def clinic_params
-    params.require(:clinic).permit.(:fields, :clinic_name, :contact, :species)
+    params.require(:clinic).permit(:clinic_name, :contact, :address, :species, field: [], languages: [])
   end
 
   def set_user
