@@ -4,7 +4,7 @@ class ApplicationController < ActionController::Base
   def after_sign_in_path_for(resource)
     if resource.vet?
       if resource.clinic.nil?
-        new_clinic_path
+        new_user_clinic_path(resource)
       else
         chats_path
       end

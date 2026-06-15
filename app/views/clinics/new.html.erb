@@ -1,0 +1,11 @@
+<div class="mt-3">
+  <h2> New clinic </h2>
+  <%= simple_form_for [@user, @clinic] do |f|%>
+    <%= f.input :clinic_name %>
+    <%= f.input :contact %>
+    <%= f.input :species %>
+    <%= f.input :field %>
+    <%= f.input :languages %>
+    <%= f.input :address %>
+  <% end %>
+</div>

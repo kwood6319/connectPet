@@ -13,6 +13,7 @@ class ClinicsController < ApplicationController
   end
 
   def new
+    set_user
     @clinic = Clinic.new
   end
 
@@ -54,5 +55,13 @@ class ClinicsController < ApplicationController
 
   def clinic_params
     params.require(:clinic).permit.(:fields, :clinic_name, :contact, :species)
+  end
+
+  def set_user
+    @user = User.find(params[:user_id])
+
+    if @user != current_user
+      redirect_to root_path, alert: "Unauthorized access."
+    end
   end
 end
