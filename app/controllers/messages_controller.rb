@@ -12,7 +12,8 @@ class MessagesController < ApplicationController
       redirect_to user_chat_path(@user, @chat)
     else
       @messages = @chat.messages.includes(:user)
-      @friendship = Friendship.find_by(owner: @chat.owner, vet: @chat.vet)
+      @pet = @chat.pet
+      @friendship = Friendship.find_by(owner: @chat.owner, vet: @chat.vet, pet: @pet)
       render "chats/show", status: :unprocessable_entity
     end
   end
@@ -20,7 +21,7 @@ class MessagesController < ApplicationController
   private
 
   def set_chat
-    @chat = Chat.find(params[:chat_id])
+    @chat = Chat.unscoped.for_user(@user).find(params[:chat_id])
   end
 
   def message_params

@@ -26,7 +26,7 @@ class ApplicationController < ActionController::Base
 
   # For nexted /users/:user_id/... routes: only allow the signed-in user's own ID
   def require_own_account
-    if params[:user_id].to_u == current_user.ID
+    if params[:user_id].to_i == current_user.ID
       @user = current_user
     else
       redirect_to root_path, alert: "Unauthorized access."

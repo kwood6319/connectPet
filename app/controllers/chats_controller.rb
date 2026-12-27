@@ -1,7 +1,7 @@
 class ChatsController < ApplicationController
   # All actions require user
   before_action :require_own_account
-  before_action :set_chat, only: [:show, :archive]
+  before_action :set_chat, only: [:show, :archive, :unarchive]
 
   def index
     if params[:archived] == "true"
@@ -34,11 +34,11 @@ class ChatsController < ApplicationController
   def create
     if @user.role == "owner"
       owner = @user
-      vet = User.find(chat_params[:vet_id])
-      pet = Pet.find(chat_params[:pet_id])
+      vet = User.vet.find(chat_params[:vet_id])
+      pet = @user.pets.find(chat_params[:pet_id])
     else
       vet = @user
-      pet = Pet.find(chat_params[:pet_id])
+      pet = Pet.where(id: Friendship.where(vet: @user).select(:pet_id)).find(chat_params[:pet_id])
       owner = pet.user
     end
 
@@ -77,7 +77,7 @@ class ChatsController < ApplicationController
   end
 
   def unarchive
-    @chat.update(archived:false)
+    @chat.update(archived: false)
     redirect_to user_chats_path(current_user, archived: true), notice: "Chat was restored."
   end
 
