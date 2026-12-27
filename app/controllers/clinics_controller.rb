@@ -61,7 +61,7 @@ class ClinicsController < ApplicationController
   end
 
   def set_form_options
-    @fields = ["emergency care", "surgery", "dentistry", "dermatology", "oncology", "internal medicine", "opthalmology"]
+    @fields = ["emergency care", "surgery", "dentistry", "dermatology", "oncology", "internal medicine", "ophthalmology"]
     @languages = ["English", "日本語", "Português"]
   end
 
