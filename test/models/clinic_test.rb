@@ -32,6 +32,6 @@ class ClinicTest < ActiveSupport::TestCase
     clinic = build_clinic
     clinic.save!
 
-    assert_incldues Clinic.search_by_clinic("Sakura"), clinic
+    assert_includes Clinic.search_by_clinic("Sakura"), clinic
   end
 end
