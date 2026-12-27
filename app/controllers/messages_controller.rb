@@ -1,6 +1,6 @@
 class MessagesController < ApplicationController
   # All actions require user
-  before_action :set_user
+  before_action :require_own_account
   # All actions require chat
   before_action :set_chat
 
@@ -18,10 +18,6 @@ class MessagesController < ApplicationController
   end
 
   private
-
-  def set_user
-    @user = User.find(params[:user_id])
-  end
 
   def set_chat
     @chat = Chat.find(params[:chat_id])
