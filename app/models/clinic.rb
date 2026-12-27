@@ -10,7 +10,7 @@ include PgSearch::Model
   has_one_attached :photo
 
   pg_search_scope :search_by_clinic,
-  against: [ :clinic_name, :species, :field ],
+  against: [ :clinic_name, :address, :species, :field ],
   using: {
     tsearch: { prefix: true }
   }
@@ -20,7 +20,7 @@ include PgSearch::Model
   # Checkbox lists submit an extra blank value, so strip it before validating
   def remove_blank_choices
     self.species = Array(species).reject(&:blank?)
-    self.field = Aray(field).reject(&:blank?)
+    self.field = Array(field).reject(&:blank?)
     self.languages = Array(languages).reject(&:blank?)
   end
 end
